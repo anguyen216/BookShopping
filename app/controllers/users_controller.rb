@@ -1,6 +1,7 @@
 class UsersController < ApplicationController
   skip_before_action :authorized, only: [:new, :create]
   before_action :set_user, only: %i[ show edit update destroy ]
+  # before_action :see_self, only: [:show]
   # GET /users or /users.json
   def index
     @users = User.all
@@ -8,6 +9,7 @@ class UsersController < ApplicationController
 
   # GET /users/1 or /users/1.json
   def show
+    @user = current_user
   end
 
   # GET /users/new
@@ -17,6 +19,7 @@ class UsersController < ApplicationController
 
   # GET /users/1/edit
   def edit
+
   end
 
   # POST /users or /users.json
@@ -62,6 +65,14 @@ class UsersController < ApplicationController
     def set_user
       @user = User.find(params[:id])
     end
+
+    # Only show the information of current user to themselves
+    # def see_self
+    #   @user = User.find(params[:id])
+    #   if current_user != @user
+    #     redirect_to root_path, notice: "You can only see your information"
+    #   end
+    # end
 
     # Only allow a list of trusted parameters through.
     def user_params
