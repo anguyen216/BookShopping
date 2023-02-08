@@ -1,8 +1,13 @@
 <h1>Editing user</h1>
 
-<%= render "form", user: current_user %>
+<% if !current_user.admin? %>
+  <%= render "form", user: current_user %>
+<% else %>
+  <%= render "form", user: @user %>
+<% end %>
 
-<br>
+
+  <br>
 
 <div>
 <!--  <%#= link_to "Show this user", @user %> |-->

@@ -15,15 +15,18 @@
   <%= @user.email %>
 </p>
 
-<p>
-  <strong>Address:</strong>
-  <%= @user.address %>
-</p>
+<% if !@user.admin? %>
+  <p>
+    <strong>Address:</strong>
+    <%= @user.address %>
+  </p>
 
-<p>
-  <strong>Phone number:</strong>
-  <%= @user.phone_number %>
-</p>
+  <p>
+    <strong>Phone number:</strong>
+    <%= @user.phone_number %>
+  </p>
+<% end %>
 
 <%= link_to 'Edit', edit_user_path(@user) %> |
+<!--<%#= link_to 'Destroy', @user, method: :delete, data: { confirm: 'Are you sure?' } %> |-->
 <%= link_to 'Back', root_path %>
