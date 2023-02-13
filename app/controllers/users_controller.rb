@@ -1,7 +1,6 @@
 class UsersController < ApplicationController
   skip_before_action :authorized, only: [:new, :create]
   before_action :set_user, only: %i[ show edit update destroy ]
-  # before_action :see_self, only: [:show]
   # GET /users or /users.json
   def index
     @users = User.all
@@ -53,11 +52,15 @@ class UsersController < ApplicationController
 
   # DELETE /users/1 or /users/1.json
   def destroy
-    # sessions[:id] = nil
+    session[:id] = nil
     @user.destroy
 
     respond_to do |format|
-      format.html { redirect_to root_path, notice: "User was successfully destroyed." }
+      if @user.admin?
+        format.html { redirect_to user_url, notice: "User was successfully destroyed." }
+      else
+        format.html { redirect_to users_path, notice: "User was successfully destroyed." }
+      end
       format.json { head :no_content }
     end
   end
