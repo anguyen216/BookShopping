@@ -9,8 +9,11 @@ class ApplicationController < ActionController::Base
     # else
     #   @current_user = nil
     # end
-    User.find_by(id: session[:user_id])
+    @current_user ||= User.find(session[:user_id]) if session[:user_id]
+  rescue ActiveRecord::RecordNotFound
   end
+  helper_method :current_user
+  
 
   def logged_in?
     !current_user.nil?
