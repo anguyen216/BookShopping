@@ -36,4 +36,36 @@
 <%= link_to 'Back', root_path %><br>
 <% if !current_user.admin? %>
   <%= button_to "Delete", @user, method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+<% if current_user.reviews.any? %>
+  <div class="row">
+    <div class="col-sm-6">
+      <h4>Your reviews</h4>
+      <ul>
+        <table>
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Review</th>
+            <th>Rating</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <% @user.reviews.each do |review|%>
+            <tr>
+                <td> <%= review.book.name%></td>&nbsp;&nbsp;&nbsp;&nbsp;
+                <td> <%= review.review%></td>&nbsp;&nbsp;&nbsp;&nbsp;
+                <td> <%= review.rating%>/5</td>
+                <td> <%= link_to 'Edit', edit_book_review_path(review)%></td>
+                <td> <%= button_to "Delete",book_review_path(@book, @review), data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %></td> 
+            </tr>
+        <%end%>
+    </tbody>
+</table>
+        <% else %>
+        <em>You have not reviewed any items!</em>
+        <% end %>
+      </ul>
+    </div>
+  </div>
 <% end %>

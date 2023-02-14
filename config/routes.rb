@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  resources :books do
+    resources :reviews
+  end
   root 'home#index'
   resources :users
   resources :sessions, only: [:new, :create, :destroy]
