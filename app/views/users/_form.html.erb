@@ -11,29 +11,33 @@
     </div>
   <% end %>
 
+  <p>
+    <strong>* indicates required field</strong>
+  </p>
+
   <div class="field">
-    <%= form.label :name %>
+    <%= form.label :name, 'name*' %>
     <%= form.text_field :name %>
   </div>
 
   <div class="field">
-    <%= form.label :email %>
+    <%= form.label :email, 'email*' %>
     <%= form.text_field :email %>
   </div>
 
   <% if !@user.admin? %>
     <div class="field">
-      <%= form.label :username %>
+      <%= form.label :username, 'username*' %>
       <%= form.text_field :username %>
     </div>
 
     <div class="field">
-      <%= form.label :password %>
+      <%= form.label :password, 'password*' %>
       <%= form.password_field :password %>
     </div>
 
     <div class="field">
-      <%= form.label :password_confirmation %>
+      <%= form.label :password_confirmation, 'password confirmation*' %>
       <%= form.password_field :password_confirmation %>
     </div>
 
