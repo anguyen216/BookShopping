@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Books</h1>
+
+<table>
+ <thead>
+   <tr>
+     <th>Book</th>
+     <th>Name</th>
+     <th>Category</th>
+     <th>Quantity</th>
+     <th>Price</th>
+     <th colspan="4"></th>
+   </tr>
+ </thead>
+
+ <tbody>
+   <% @bookss.each do |book| %>
+     <tr>
+       <td><%= product.book_id %></td>
+       <td><%= product.name %></td>
+       <td><%= product.category %></td>
+       <td><%= product.quantity %></td>
+       <td><%= product.price %></td>
+       <td><%= link_to 'Show', book %></td>
+       <td><%= link_to 'Edit', edit_book_path(book) %></td>
+       <td><%= link_to 'Destroy', book, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+         <td><%= link_to_if book.quantity > 0, 'Purchase this product', new_transaction_path(:book_id => book.id) %></td>
+     </tr>
+   <% end %>
+ </tbody>
+</table>
+
+
+<%= link_to "New book", new_book_path %>
