@@ -1,6 +1,6 @@
 <p style="color: green"><%= notice %></p>
 
-<%= form_tag books_review_path, :method => 'get' do %>
+<%= form_tag book_reviews_path(@book), :method => 'get' do %>
   <p>
     <%= text_field_tag :search_by_username, params[:search_by_username], placeholder: "Enter username" %>
     <%= submit_tag "search", :name => nil %>
