@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :transactions
   resources :books do
     resources :reviews
   end
