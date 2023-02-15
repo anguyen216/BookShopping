@@ -7,6 +7,8 @@ class BooksController < ApplicationController
       @books = Book.where('lower(author) =?',params[:search_by_author].downcase)
     elsif params[:search_by_book].present?
       @books = Book.where('lower(name) =?',params[:search_by_book].downcase)
+    elsif params[:search_by_rating].present?
+      @books = Book.where(id: Review.where('rating >=?', params[:search_by_rating]).pluck(:book_id))
     else
       @books = Book.all
     end
