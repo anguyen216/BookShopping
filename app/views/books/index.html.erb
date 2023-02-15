@@ -11,7 +11,8 @@
      <th>Publisher</th>
      <th>Quantity</th>
      <th>Price</th>
-     <th colspan="5"></th>
+     <th>Rating(/5)</th>
+     <th colspan="7"></th>
    </tr>
  </thead>
 
@@ -24,6 +25,9 @@
        <td><%= book.publisher %></td>
        <td><%= book.quantity %></td>
        <td><%= book.price %></td>
+       <% if book.reviews.any? %>
+        <td><%= book.reviews.average(:rating).round(2) %> </td>
+       <% end %>
        <td><%= link_to 'Show', book %></td>
        <td><%= link_to 'Edit', edit_book_path(book) %></td>
        <td><%= link_to 'Destroy', book, method: :delete, data: { confirm: 'Are you sure?' } %></td>
