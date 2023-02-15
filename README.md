@@ -10,6 +10,32 @@ __Note__
 * Special actions and views reserved for Admin are guarded by checks
 * Admin user is created through database in RubyMine with the above login info
 
+## Setting Up
+* Clone this repository<br>
+```
+https://github.ncsu.edu/anguyen9/BookShopping.git
+```
+* Go to the directory<br>
+```
+BookShopping
+```
+* Install required gems
+```
+bundle install
+```
+* Run the database migration to your system
+```
+rails db:migrate
+```
+* Run the seed to get the required data
+```
+rails db:seed
+```
+* Finally, run the server and open the localhost in your browser
+```
+rails s
+```
+
 ## Login and Sign-up
 * Initial page starts with `login` and `sign-up` buttons
 * `login` requires email and password
