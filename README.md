@@ -54,8 +54,9 @@ rails s
   * `home page` takes to main page after login
   * View reviews written by themselves through `view profile` from main page
 * Has `View all books`
-  * Can `search` for books using `author`
+  * Can `search` for books using `suthor`
   * Can `search` for books using `name` of book
+  * Can `search` for books using `rating` of book
   * view book details through `view all books` > `show`
   * View book reviews through `view all books` > `show` > `reviews`
   * Purchase book throuhg `view all books` > `purchase`
