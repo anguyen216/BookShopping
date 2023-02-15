@@ -4,7 +4,9 @@
 <% if current_user %>
   Logged in as <%= current_user.name %>.<br><br>
   <%= link_to 'View Profile', current_user %><br>
-  <%= link_to 'View purchase history', transactions_path %><br>
+  <% if !current_user.admin? %>
+  <%= link_to 'View purchase history', transactions_path%><br>
+  <% end %>
   <%= link_to 'View all books', books_path %><br>
   <% if current_user.admin?%>
     <%= link_to 'View All Profiles', users_path %><br>
