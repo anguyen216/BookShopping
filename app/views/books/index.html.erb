@@ -1,0 +1,47 @@
+<%= form_tag books_path, :method => 'get' do %>
+  <p>
+    <%= text_field_tag :search_by_author, params[:search_by_author], placeholder: "Enter Author" %>
+    <%= submit_tag "search", :author => nil%>
+  </p>
+<% end %>
+<%= form_tag books_path, :method => 'get' do %>
+  <p>
+    <%= text_field_tag :search_by_book, params[:search_by_book], placeholder: "Enter Book" %>
+    <%= submit_tag "search", :name => nil %>
+  </p>
+<% end %>
+
+<p style="color: green"><%= notice %></p>
+
+<h1>Books</h1>
+
+<% if current_user.admin? %>
+  <%= link_to "Add New book", new_book_path %>
+<% end %>
+
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Author</th>
+    <th>Publisher</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th colspan="5"></th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @books.each do |book| %>
+    <tr>
+      <td><%= book.name %></td>
+      <td><%= book.author %></td>
+      <td><%= book.publisher %></td>
+      <td><%= book.price %></td>
+      <td><%= book.quantity %></td>
+      <td><%= link_to 'Show', book %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
