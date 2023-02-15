@@ -5,3 +5,10 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+
+admin = User.create(:username => "AdminUser",
+                    :password => "1234",
+                    :password_confirmation => "1234",
+                    :name => "admin",
+                    :email => "admin@gmail",
+                    :admin => true)

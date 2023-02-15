@@ -3,7 +3,13 @@ class BooksController < ApplicationController
 
   # GET /books or /books.json
   def index
-    @books = Book.all
+    if params[:search_by_author].present?
+      @books = Book.where('lower(author) =?',params[:search_by_author].downcase)
+    elsif params[:search_by_book].present?
+      @books = Book.where('lower(name) =?',params[:search_by_book].downcase)
+    else
+      @books = Book.all
+    end
   end
 
   # GET /books/1 or /books/1.json
@@ -58,13 +64,13 @@ class BooksController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_book
-      @book = Book.find(params[:id])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_book
+    @book = Book.find(params[:id])
+  end
 
-    # Only allow a list of trusted parameters through.
-    def book_params
-      params.require(:book).permit(:name, :author, :publisher, :price, :quantity)
-    end
+  # Only allow a list of trusted parameters through.
+  def book_params
+    params.require(:book).permit(:name, :author, :publisher, :price, :quantity)
+  end
 end
