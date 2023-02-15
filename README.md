@@ -16,7 +16,7 @@ __Note__
 * `sign-up` required info is indicated on the page
 * After `sign-up` user will need to login again to access main page
 
-## User and Admin homepage
+## User and Admin actions
 
 ### User
 * Has `View profile`
@@ -26,15 +26,31 @@ __Note__
   * destroy: `view profile` > `delete`
   * At any point, `view` will take back to the `view profile page`
   * `home page` takes to main page after login
+  * View reviews written by themselves through `view profile` from main page
 * Has `View all books`
+  * Can `search` for books using `author`
+  * Can `search` for books using `name` of book
+  * view book details through `view all books` > `show`
+  * View book reviews through `view all books` > `show` > `reviews`
+  * Purchase book throuhg `view all books` > `purchase`
+* Can write/edit/destroy `reviews` by doing
+  * `view all books` > `show` a book > `reviews` > `write a new review`
+  * Can only edit/destroy reviews written by themselves through
+    * `view all books` > `show` > `reviews` > `show this review` > `edit/destroy this review` (if available)
+    * or `view profile` > under reviews given > `show this review` > `edit/destroy this review`
 * Has `View purchase history`
+  * view details of purchase history through `view purhcase history` > `show`
 * Has `logout`
 
 ### Admin
 * Has all of the above views except for `Purchase history`
-* Admin can view/edit their own profile, through the link above
+* Admin can view/edit their own profile, through `view profile`
   * Can __ONLY__ change `name` and `email`
   * Cannot destroy admin account
 * Has `View all profiles` - includes profiles of all registered users
-  * Can view/edit/destroy current profile
-  * Create new user profile
+  * Can `view/edit/destroy` current profile
+  * Create `new user` profile
+* Can `view all books`
+  * Can `Add new books`
+  * Can delete a book through `view all books` > `show` > `delete this book`
+  * Can edit a book through `view all books` > `show` > `edit this book`
