@@ -14,7 +14,7 @@
   <p>You are purchasing the product: <%= @book.name %></p>
 
   <div class="field">
-    <% qty = @book.stock %>
+    <% qty = @book.quantity %>
     <%= form.label :quantity %>
     <%= form.number_field :quantity, :id => 'quantity', min: 1, max: qty, onchange: "calculateTotalPrice();" %>
   </div>

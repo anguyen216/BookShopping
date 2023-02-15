@@ -37,7 +37,7 @@ class TransactionsController < ApplicationController
     # We link the transaction to the user and their credit card
     @transaction.user = current_user
     # We update the original product quantity
-    @Book.stock = @Book.stock - @transaction.quantity
+    @Book.quantity = @Book.quantity- @transaction.quantity
     @Book.save
 
     respond_to do |format|

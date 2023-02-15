@@ -40,6 +40,7 @@
       <td><%= book.price %></td>
       <td><%= book.quantity %></td>
       <td><%= link_to 'Show', book %></td>
+       <td><%= link_to_if book.quantity > 0, 'Purchase', new_transaction_path(:book_id => book.id) %></td>
     </tr>
   <% end %>
   </tbody>

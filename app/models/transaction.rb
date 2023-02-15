@@ -1,5 +1,6 @@
 class Transaction < ApplicationRecord
   belongs_to :user
+  belongs_to :book
   validates :transaction_number, presence: true, uniqueness: true
   validates :credit_card_number, presence: true
   validates :address, presence: true
