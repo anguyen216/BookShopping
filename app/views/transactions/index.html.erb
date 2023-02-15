@@ -1,0 +1,27 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Purchase history</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>Transaction number</th>
+    <th>Quantity</th>
+    <th>Total cost</th>
+    <th colspan="4"></th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @transactions.each do |transaction| %>
+    <tr>
+      <td><%= transaction.transaction_number %></td>
+      <td><%= transaction.quantity %></td>
+      <td><%= transaction.total_cost %></td>
+      <td><%= link_to 'Show', transaction %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<br>

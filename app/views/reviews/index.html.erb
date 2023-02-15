@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Reviews</h1>
+<%
+=begin%>
+ <%= form_tag book_reviews_path, :method => 'get' do %>
+  <p>
+    <%= text_field_tag :search_by_user_id, params[:search_by_user_id], placeholder: "Enter User" %>
+    <%= submit_tag "search", :user_id => nil%>
+  </p>
+<% end %> 
+<%
+=end%>
+<div id="reviews">
+  <% @book.reviews.each do |review| %>
+    <%= render review %>
+    <p><strong>Review by user:  </strong><%= User.find(review.user_id).name%></p>
+  <p><%= link_to "Show this review", book_review_path(review.book, review) %></p>
+  <% end %>
+</div>
+
+<%= link_to "Write a new review", new_book_review_path(@book) %>
