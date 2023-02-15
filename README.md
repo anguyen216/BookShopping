@@ -1,7 +1,7 @@
 # README
 
 ## Admin login 
-* email: Admin@gmail
+* email: admin@gmail
 * password: 1234
 
 __Note__
