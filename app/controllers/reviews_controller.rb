@@ -4,8 +4,11 @@ class ReviewsController < ApplicationController
 
   # GET /reviews or /reviews.json
   def index
-    @reviews = Review.all
+    #debugger
+    if params[:search_by_username].present?
+      @reviews = Review.where(user: User.where(username: params[:search_by_username]).first,book: @book)
   end
+end
 
   # GET /reviews/1 or /reviews/1.json
   def show
