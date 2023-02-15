@@ -10,6 +10,12 @@
     <%= submit_tag "search", :name => nil %>
   </p>
 <% end %>
+<%= form_tag books_path, :method => 'get' do %>
+  <p>
+    <%= number_field_tag :search_by_rating, params[:search_by_rating], min: 0, max: 5, step: 0.1, placeholder: "Enter Book" %>
+    <%= submit_tag "search", :name => nil %>
+  </p>
+<% end %>
 
 <p style="color: green"><%= notice %></p>
 
