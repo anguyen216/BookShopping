@@ -63,10 +63,8 @@
     </div>
   </div>
 
-<%= link_to 'Edit', edit_user_path(@user) %> |
-<%= link_to 'Back', root_path %><br>
+<%= link_to 'Edit', edit_user_path(@user) %>  |
+<%= link_to 'Back', root_path %><br><br>
 <% if !current_user.admin? %>
   <%= button_to "Delete", @user, method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
-
-
 <% end %>
