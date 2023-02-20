@@ -6,6 +6,10 @@
 </p>
 
 <p>
+  <strong>Book:</strong>
+  <%= Book.find(@transaction.book_id).name %>
+</p>
+<p>
   <strong>Quantity:</strong>
   <%= @transaction.quantity %>
 </p>
