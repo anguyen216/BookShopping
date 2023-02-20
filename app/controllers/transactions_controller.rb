@@ -35,11 +35,14 @@ class TransactionsController < ApplicationController
     @transaction.transaction_number = Array.new(10){[*"A".."Z", *"0".."9"].sample}.join + @transaction.id.to_s
     @book = Book.find(params[:transaction][:book_id])
     # We link the transaction to the user and their credit card
+    @book.with_lock do
     @transaction.user = current_user
     # We update the original product quantity
     @book.quantity = @book.quantity - @transaction.quantity
-    @book.save
-
+    if @book.quantity < 0
+       redirect_to books_path, notice: "Book is out of stock." 
+    else
+    @book.save!
     respond_to do |format|
       if @transaction.save
         format.html { redirect_to transaction_url(@transaction), notice: "Transaction was successfully created." }
@@ -50,6 +53,8 @@ class TransactionsController < ApplicationController
       end
     end
   end
+end
+end
 
   # PATCH/PUT /transactions/1 or /transactions/1.json
   def update
