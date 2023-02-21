@@ -4,7 +4,7 @@
 http://152.7.177.6:3000/
 
 ## Admin login 
-* email: admin@gmail
+* Username: AdminUser
 * password: 1234
 
 __Note__
