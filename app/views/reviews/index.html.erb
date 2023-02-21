@@ -16,6 +16,7 @@
   <%else%>
   <% @book.reviews.each do |review| %>
     <%= render review %>
+    <p><strong>Name of the book:  </strong><%= @book.name%></p>
     <p><strong>Review by user:  </strong><%= User.find(review.user_id).username%></p>
   <p><%= link_to "Show this review", book_review_path(review.book, review) %></p>
   <% end %>
@@ -23,6 +24,7 @@
 <%else%>
 <% @reviews.each do |review| %>
     <%= render review %>
+    <p><strong>Name of the book:  </strong><%= @book.name%></p>
     <p><strong>Review by user:  </strong><%= User.find(review.user_id).username%></p>
   <p><%= link_to "Show this review", book_review_path(review.book, review) %></p>
 <% end %>
@@ -31,5 +33,5 @@
 </div>
 
 <%= link_to "Write a new review", new_book_review_path(@book) %><br><br>
-<%= link_to "Back to book", book_path(@book)%>
+<%= link_to "Back", books_path%>
 

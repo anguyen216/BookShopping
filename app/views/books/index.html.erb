@@ -52,6 +52,7 @@
       <% end %>
       <td><a href="/cart/<%= book.id %>">Add to Cart</a></td>
       <td><%= link_to 'Show', book %></td>
+      <td><%= link_to 'Reviews', book_reviews_path(book) %></td>
       <td><%= link_to_if book.quantity > 0, 'Purchase', new_transaction_path(:book_id => book.id) %></td>
     </tr>
   <% end %>
