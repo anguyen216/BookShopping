@@ -8,7 +8,7 @@ class BooksController < ApplicationController
     elsif params[:search_by_book].present?
       @books = Book.where('lower(name) =?',params[:search_by_book].downcase)
     elsif params[:search_by_rating].present?
-      @books = Book.where(id: Review.where('rating >=?', params[:search_by_rating]).pluck(:book_id))
+      @books = Book.where(id: Review.where('rating > ?', params[:search_by_rating]).pluck(:book_id))
     else
       @books = Book.all
     end
@@ -68,7 +68,7 @@ class BooksController < ApplicationController
   private
   # Use callbacks to share common setup or constraints between actions.
   def set_book
-    @book = Book.find(params[:id])
+    @book = Book.find(params[:id]) unless action_name == "index"
   end
 
   # Only allow a list of trusted parameters through.

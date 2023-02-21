@@ -3,7 +3,7 @@ class TransactionsController < ApplicationController
 
   # GET /transactions or /transactions.json
   def index
-    if current_user.id != nil && !current_user.admin?
+    if current_user.id != nil
       @transactions = Transaction.where(user_id: current_user.id)
     else
       @transactions = Transaction.all
@@ -35,11 +35,14 @@ class TransactionsController < ApplicationController
     @transaction.transaction_number = Array.new(10){[*"A".."Z", *"0".."9"].sample}.join + @transaction.id.to_s
     @book = Book.find(params[:transaction][:book_id])
     # We link the transaction to the user and their credit card
+    @book.with_lock do
     @transaction.user = current_user
     # We update the original product quantity
     @book.quantity = @book.quantity - @transaction.quantity
-    @book.save
-
+    if @book.quantity < 0
+       redirect_to books_path, notice: "Book is out of stock." 
+    else
+    @book.save!
     respond_to do |format|
       if @transaction.save
         format.html { redirect_to transaction_url(@transaction), notice: "Transaction was successfully created." }
@@ -50,28 +53,15 @@ class TransactionsController < ApplicationController
       end
     end
   end
+end
+end
 
   # PATCH/PUT /transactions/1 or /transactions/1.json
   def update
-    # respond_to do |format|
-    #   if @transaction.update(transaction_params)
-    #     format.html { redirect_to transaction_url(@transaction), notice: "Transaction was successfully updated." }
-    #     format.json { render :show, status: :ok, location: @transaction }
-    #   else
-    #     format.html { render :edit, status: :unprocessable_entity }
-    #     format.json { render json: @transaction.errors, status: :unprocessable_entity }
-    #   end
-    # end
   end
 
   # DELETE /transactions/1 or /transactions/1.json
   def destroy
-    # @transaction.destroy
-    #
-    # respond_to do |format|
-    #   format.html { redirect_to transactions_url, notice: "Transaction was successfully destroyed." }
-    #   format.json { head :no_content }
-    # end
   end
 
   private

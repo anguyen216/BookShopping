@@ -1,3 +1,4 @@
+<td><%= link_to 'View Cart', cart_path %></td>
 <%= form_tag books_path, :method => 'get' do %>
   <p>
     <%= text_field_tag :search_by_author, params[:search_by_author], placeholder: "Enter Author" %>
@@ -48,11 +49,15 @@
       <td><%= book.quantity %></td>
       <% if book.reviews.any? %>
       <td><%= book.reviews.average(:rating).round(2)%></td>
+        <% else %>
+        <td><%= 'No Rating'%></td>
       <% end %>
+      <td><a href="/cart/<%= book.id %>">Add to Cart</a></td>
       <td><%= link_to 'Show', book %></td>
-       <td><%= link_to_if book.quantity > 0, 'Purchase', new_transaction_path(:book_id => book.id) %></td>
+      <td><%= link_to 'Reviews', book_reviews_path(book) %></td>
+      <td><%= link_to_if book.quantity > 0, 'Purchase', new_transaction_path(:book_id => book.id) %></td>
     </tr>
   <% end %>
   </tbody>
-</table>
-
+</table><br><br>
+  <td><%= link_to "Back", root_path %></td>

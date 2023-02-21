@@ -6,9 +6,10 @@
   <thead>
   <tr>
     <th>Transaction number</th>
+    <th>Book</th>
     <th>Quantity</th>
     <th>Total cost</th>
-    <th colspan="4"></th>
+    <th colspan="6"></th>
   </tr>
   </thead>
 
@@ -16,6 +17,7 @@
   <% @transactions.each do |transaction| %>
     <tr>
       <td><%= transaction.transaction_number %></td>
+      <td><%= Book.find(transaction.book_id).name %></td>
       <td><%= transaction.quantity %></td>
       <td><%= transaction.total_cost %></td>
       <td><%= link_to 'Show', transaction %></td>
@@ -23,5 +25,4 @@
   <% end %>
   </tbody>
 </table>
-
-<br>
+<br><td><%= link_to "Back", root_path %></td>

@@ -15,4 +15,11 @@ class ApplicationController < ActionController::Base
   def authorized
     redirect_to root_path unless logged_in?
   end
+
+  helper_method :cart
+  
+  def cart  
+    session[:cart] ||= {}
+  end
+
 end
