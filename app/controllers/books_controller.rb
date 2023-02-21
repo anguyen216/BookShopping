@@ -20,11 +20,22 @@ class BooksController < ApplicationController
 
   # GET /books/new
   def new
-    @book = Book.new
+    if !current_user.admin?
+      flash[:notice] = "Not able to access this"
+      redirect_to root_path
+      return
+    else
+      @book = Book.new
+    end
   end
 
   # GET /books/1/edit
   def edit
+    if !current_user.admin?
+      flash[:notice] = "Not able to access this"
+      redirect_to root_path
+      return
+    end
   end
 
   # POST /books or /books.json
