@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+#one:
+#  id: MyString
+#  name: MyString
+#  author: MyString
+#  publisher: MyString
+#  quantity: 1
+#  price: 9.99
+
+two:
+  id: 1
+  name: pride and prejudice
+  author: jane austen
+  publisher: penguin
+  quantity: 97
+  price: 5
