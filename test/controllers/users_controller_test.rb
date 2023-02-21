@@ -2,6 +2,7 @@ require 'test_helper'
 
 class UsersControllerTest < ActionDispatch::IntegrationTest
   setup do
+    host! 'localhost:3000'
     @user = users(:one)
   end
 
@@ -17,7 +18,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create user" do
     assert_difference('User.count') do
-      post users_url, params: { user: { address: @user.address, email_address: @user.email_address, name: @user.name, password: 'secret', password_confirmation: 'secret', phone_number: @user.phone_number } }
+      post users_url, params: { user: { username: @user.username, address: @user.address, email: @user.email, name: @user.name, password: '1234', password_confirmation: '1234', phone_number: @user.phone_number } }
     end
 
     assert_redirected_to user_url(User.last)
@@ -34,7 +35,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update user" do
-    patch user_url(@user), params: { user: { address: @user.address, email_address: @user.email_address, name: @user.name, password: 'secret', password_confirmation: 'secret', phone_number: @user.phone_number } }
+    patch user_url(@user), params: { user: { address: @user.address, email_address: @user.email, name: @user.name, password: '1234', password_confirmation: '1234', phone_number: @user.phone_number } }
     assert_redirected_to user_url(@user)
   end
 

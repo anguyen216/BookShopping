@@ -2,6 +2,7 @@ require 'test_helper'
 
 class BooksControllerTest < ActionDispatch::IntegrationTest
   setup do
+    # host! 'localhost:3000'
     @book = books(:two)
     @update = {
       name: "new book",
@@ -11,14 +12,25 @@ class BooksControllerTest < ActionDispatch::IntegrationTest
       price: 2,
       quantity: 10
     }
+    # login_as_admin
+    @user = users(:one)
+    sign_in @user
   end
 
   test "should get index" do
-    login_as_admin
-    get '/books'
+    post login_path, params: { user: { username: @user.username, password: '1234' } }
+    get books_url
+    puts "=== Request URL: #{books_url} ==="
+    puts "=== Response code: #{response.code} ==="
+    puts "=== Response body: #{response.body} ==="
     assert_response :success
-    # assert_not_nil assigns(:books)
   end
+
+  # test "should get index" do
+  #   get books_url
+  #   assert_response :success
+  #   # assert_not_nil assigns(:books)
+  # end
 
   # test "should get new" do
   #   get new_book_url

@@ -6,10 +6,6 @@ require 'capybara/rails'
 class ActiveSupport::TestCase
   # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
   fixtures :all
-  def login_as_admin
-    post sessions_path, params: {:session =>{ :username=>'AdminUser', :password=> '1234' }}
-  end
-
   # Add more helper methods to be used by all tests here...
 end
 
