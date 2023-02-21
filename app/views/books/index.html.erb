@@ -49,6 +49,8 @@
       <td><%= book.quantity %></td>
       <% if book.reviews.any? %>
       <td><%= book.reviews.average(:rating).round(2)%></td>
+        <% else %>
+        <td><%= 'No Rating'%></td>
       <% end %>
       <td><a href="/cart/<%= book.id %>">Add to Cart</a></td>
       <td><%= link_to 'Show', book %></td>
