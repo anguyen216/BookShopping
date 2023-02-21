@@ -10,5 +10,5 @@ admin = User.create(:username => "AdminUser",
                     :password => "1234",
                     :password_confirmation => "1234",
                     :name => "admin",
-                    :email => "admin@gmail",
+                    :email => "admin@gmail.com",
                     :admin => true)
