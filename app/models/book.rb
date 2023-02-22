@@ -1,5 +1,6 @@
 class Book < ApplicationRecord
     has_many :reviews, dependent: :destroy
+    has_many :transactions, dependent: :destroy
     validates :name, presence: true
     validates :author, presence: true
     validates :publisher, presence: true
