@@ -21,10 +21,9 @@ end
 
   # GET /reviews/1/edit
   def edit
-    if current_user.id != @review.user_id
+    if current_user.id!=@review.user_id and current_user.username!="AdminUser"
       flash[:notice] = "Not able to access this"
       redirect_to root_path
-      return
     end
   end
 
