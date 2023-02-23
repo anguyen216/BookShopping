@@ -38,6 +38,14 @@ rails db:seed
 ```
 rails s
 ```
+## Running test
+* test book model: type the following command into the terminal/console
+
+```ruby -I test test/models/book_test.rb```
+
+* test session controller: type the following command into the terminal/console
+
+```ruby -I test test/controllers/sessions_controller_test.rb```
 
 ## Login and Sign-up
 * Initial page starts with `login` and `sign-up` buttons
