@@ -1,7 +1,7 @@
 # README
 
 ## Link to the Deployed Application
-http://152.7.177.6:3000/
+http://152.7.177.6:3000/  (expired)
 
 ## Admin login 
 * Username: AdminUser
@@ -16,7 +16,7 @@ __Note__
 ## Setting Up
 * Clone this repository<br>
 ```
-https://github.ncsu.edu/anguyen9/BookShopping.git
+https://github.com/anguyen216/BookShopping.git
 ```
 * Go to the directory<br>
 ```
